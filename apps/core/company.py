@@ -1,5 +1,5 @@
 """The company behind Growsterr. Growsterr is a brand of Sterr Technologies OÜ, the same
-company as Sterr Agency (sterragency.com); the facts below match sterr-agency's
+company as Sterr Agency; the facts below match sterr-agency's
 apps/core/company.py and its about page. Shown in the footer, on /about/ and on the legal pages."""
 
 COMPANY = {
@@ -15,8 +15,8 @@ COMPANY = {
     "country_name": "Estonia",
     "headquarters": "Turkey",
     # The sister brand: the growth agency for businesses, run by the same company.
+    # Named in text only; Growsterr doesn't link to its site.
     "sister_brand": "Sterr Agency",
-    "sister_url": "https://sterragency.com",
     # The founder is a dentist working on several projects; keep the wording gender-neutral.
     "founder": "Ekin Sipahi",
     "founder_instagram": "dt.ekinsipahi",

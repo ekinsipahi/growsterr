@@ -24,7 +24,6 @@
     </div>
     <div>
       {% for para in c.family_text %}<p class="lead{% if not forloop.first %} mt-s{% endif %}">{{ para }}</p>{% endfor %}
-      <p class="mt-m"><a class="link-arrow" href="{{ company.sister_url }}" rel="noopener" target="_blank">{{ c.family_link }} {% icon "arrow-up-right" %}</a></p>
     </div>
   </div>
 </section>

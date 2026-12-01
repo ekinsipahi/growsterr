@@ -7,6 +7,7 @@ from django.utils.safestring import mark_safe
 
 CONTEXT = "https://schema.org"
 BRAND = "Growsterr"
+LEGAL_NAME = "Sterr Technologies OÜ"  # the operating company; no link to the sister brand
 
 
 def dump(data):
@@ -47,12 +48,11 @@ def article(headline, description, url, modified=None, image=""):
         "description": description,
         "url": url,
         "mainEntityOfPage": url,
-        "author": [{"@type": "Organization", "name": BRAND},
-                   {"@type": "Organization", "name": "Sterr Agency", "url": "https://sterragency.com"}],
+        "author": {"@type": "Organization", "name": BRAND},
         "publisher": {"@type": "Organization", "name": BRAND,
                       "founder": {"@type": "Person", "name": "Ekin Sipahi",
                                   "sameAs": ["https://www.instagram.com/dt.ekinsipahi/"]},
-                      "parentOrganization": {"@type": "Organization", "name": "Sterr Agency", "url": "https://sterragency.com"}},
+                      "parentOrganization": {"@type": "Organization", "name": LEGAL_NAME}},
     }
     if modified:
         data["dateModified"] = modified.isoformat()
@@ -74,7 +74,7 @@ def service(name, description, url, offers, site, image=""):
         "serviceType": "Social media growth",
         "areaServed": "Worldwide",
         "provider": {"@type": "Organization", "name": BRAND, "url": site,
-                     "parentOrganization": {"@type": "Organization", "name": "Sterr Agency", "url": "https://sterragency.com"}},
+                     "parentOrganization": {"@type": "Organization", "name": LEGAL_NAME}},
         "offers": [
             {
                 "@type": "Offer",

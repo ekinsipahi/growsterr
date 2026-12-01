@@ -136,9 +136,8 @@ def how(request, lang=DEFAULT):
 def about(request, lang=DEFAULT):
     raw = _copy("about", lang)
     c = fill(raw, COMPANY)
-    # The row that names the sister brand links to its site.
-    rows = [(label, value, COMPANY["sister_url"] if "{sister_brand}" in source else "")
-            for (label, value), (_, source) in zip(c["rows"], raw["rows"])]
+    # Plain text rows: Growsterr doesn't link to the sister brand's site.
+    rows = [(label, value, "") for label, value in c["rows"]]
     return render(request, "core/about.html", _context(
         "about", lang, c, nav_active="about", rows=rows, company=COMPANY, image=content.ABOUT_IMAGE,
         values=[(icon, title, text) for icon, (title, text) in zip(content.VALUES_ICONS, c["values"])]))

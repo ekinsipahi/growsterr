@@ -34,7 +34,7 @@ class JsonLdTests(TestCase):
                 product = by_type["Service"]
                 self.assertEqual(product["url"], "https://growsterr.com" + url)
                 self.assertEqual(product["provider"]["name"], "Growsterr")
-                self.assertEqual(product["provider"]["parentOrganization"]["name"], "Sterr Agency")
+                self.assertEqual(product["provider"]["parentOrganization"], {"@type": "Organization", "name": "Sterr Technologies OÜ"})
                 self.assertEqual(sorted(o["price"] for o in product["offers"]), prices)
                 for offer in product["offers"]:
                     self.assertEqual(offer["priceCurrency"], "USD")

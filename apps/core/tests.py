@@ -125,7 +125,7 @@ class PageTests(TestCase):
         self.assertIn('localStorage.getItem("theme")', html)  # the early theme script
         self.assertIn("data-theme-toggle", html)
         self.assertIn(f"mailto:{settings.CONTACT_EMAIL}", html)  # from .env: Sterr Agency's inbox for now
-        self.assertIn('A product of <a href="https://sterragency.com"', html)
+        self.assertNotIn('href="https://sterragency.com', html)  # no link to the sister brand
         digits = "".join(c for c in settings.WHATSAPP_NUMBER if c.isdigit())
         self.assertIn(f'class="wa-float" href="https://wa.me/{digits}?text=Hi%20Growsterr', html)
         self.assertIn(f"© {date.today().year} Growsterr", html)
@@ -210,7 +210,7 @@ class PageTests(TestCase):
         for snippet in ("Sterr Technologies OÜ", "17591465", "Tornimäe tn 5, 10145 Tallinn, Estonia", "Turkey",
                         "Sterr Agency", "Ekin Sipahi", "a dentist", "several projects"):
             self.assertIn(snippet, text)
-        self.assertIn('href="https://sterragency.com"', html)
+        self.assertNotIn('href="https://sterragency.com', html)  # named in text, not linked
         self.assertIn('href="https://www.instagram.com/dt.ekinsipahi/"', html)
         # Agency voice and gender-neutral founder wording.
         self.assertIsNone(re.search(r"\bI\b|\bI'm\b|\bmy\b", text), "first person on /about/")

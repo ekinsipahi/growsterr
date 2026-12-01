@@ -122,4 +122,4 @@ class AuthorBoxTests(TestCase):
         guide = next(p for p in REGISTRY.pages_in("en") if p.data.get("kind") == "guide")
         article = next(b for b in jsonld(self.client.get(guide.path).content.decode()) if b["@type"] == "Article")
         self.assertEqual(article["publisher"]["founder"]["sameAs"], ["https://www.instagram.com/dt.ekinsipahi/"])
-        self.assertEqual(article["publisher"]["parentOrganization"]["name"], "Sterr Agency")
+        self.assertEqual(article["publisher"]["parentOrganization"], {"@type": "Organization", "name": "Sterr Technologies OÜ"})  # no sister link
